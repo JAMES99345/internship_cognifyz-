@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111522">
+    <meta name="description" content="Your generated CSV report.">
+    <title>Report | Cognifyz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+    <script src="./report.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar container">
+      <a class="brand" href="/" aria-label="Cognifyz home"><span class="brand-mark">C</span><span>cognifyz<span class="brand-dot">.</span></span></a>
+      <a class="back-link" href="./">← Back to uploads</a>
+    </header>
+    <main class="shell report-shell container">
+      <section class="intro reveal">
+        <p class="eyebrow">GENERATED REPORT</p>
+        <h1>Your data,<br><span>in focus.</span></h1>
+        <p id="report-description">Your CSV is being processed securely in memory. This page will update when the report is ready.</p>
+      </section>
+      <section class="workspace card reveal" aria-labelledby="report-page-title">
+        <div class="section-head">
+          <div><p class="eyebrow">REPORT JOB</p><h2 id="report-page-title">Preparing your report</h2></div>
+          <span class="cache-chip badge rounded-pill" id="cache-indicator" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Report caching status">Cache: waiting</span>
+        </div>
+        <p class="report-page-status" id="report-page-status" role="status" aria-live="polite">Connecting to the report queue…</p>
+        <div class="error-message" id="report-page-error" role="alert" hidden></div>
+        <section id="report" class="report" aria-live="polite" aria-label="Generated CSV report"></section>
+      </section>
+    </main>
+  </body>
+</html>

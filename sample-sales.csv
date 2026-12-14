@@ -1,0 +1,11 @@
+order_id,region,category,units,unit_price
+1001,North,Books,3,12.5
+1002,West,Home,1,48
+1003,South,Books,5,9.99
+1004,East,Outdoor,2,34.5
+1005,North,Home,4,22
+1006,West,Outdoor,1,85
+1007,South,Books,2,18.75
+1008,East,Home,3,16
+1009,North,Outdoor,2,41.25
+1010,West,Books,6,7.5

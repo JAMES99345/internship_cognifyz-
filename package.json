@@ -1,0 +1,21 @@
+{
+  "name": "cognifyz-task-8-csv-report-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CSV report builder with request middleware, background jobs, and server-side caching",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0",
+    "multer": "^2.5.0"
+  }
+}

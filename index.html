@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111522">
+    <meta name="description" content="Upload a CSV and generate a report with background processing, middleware, and server-side caching.">
+    <title>Cognifyz | CSV Report Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar container">
+      <a class="brand" href="/" aria-label="Cognifyz home"><span class="brand-mark">C</span><span>cognifyz<span class="brand-dot">.</span></span></a>
+      <span class="status-pill"><span class="pulse"></span> Processing ready</span>
+    </header>
+    <main class="shell container">
+      <section class="intro reveal">
+        <h1>Turn raw data<br>into <span>clear insights.</span></h1>
+        <p>Upload a CSV to create a summary report in the background. Request middleware validates and tracks each upload, while a server-side cache speeds up repeat reports.</p>
+      </section>
+
+      <section class="workspace card reveal" aria-labelledby="upload-title">
+        <div class="section-head">
+          <div><p class="eyebrow">CSV REPORT BUILDER</p><h2 id="upload-title">Upload your data</h2></div>
+          <span class="cache-chip badge rounded-pill" id="cache-indicator" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Report caching status">Cache: ready</span>
+        </div>
+        <form id="upload-form">
+          <label for="csv-file">CSV file <span>Up to 1 MB · maximum 5,000 rows and 30 columns</span></label>
+          <label class="drop-zone" id="drop-zone" for="csv-file">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong id="file-name">Choose a CSV file or drop it here</strong>
+            <span>Header row required · data stays in memory and is not saved to disk</span>
+            <input id="csv-file" name="file" type="file" accept=".csv,text/csv" required>
+          </label>
+          <div class="form-actions">
+            <a class="sample-link" href="./sample-sales.csv" download>Download sample CSV</a>
+            <button type="submit" class="button btn btn-primary" id="submit-button">Generate report <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        <div class="job-status" id="job-status" role="status" aria-live="polite" hidden></div>
+        <div class="error-message" id="error-message" role="alert" hidden></div>
+      </section>
+
+      <section class="features row g-3" aria-label="Server features">
+        <article class="feature-card card col reveal"><span class="feature-number">01</span><h3>Request middleware</h3><p>Multipart upload handling, validation, security headers, request IDs, timing, and structured server logs.</p></article>
+        <article class="feature-card card col reveal"><span class="feature-number">02</span><h3>Background processing</h3><p>CSV analysis runs in a bounded worker queue with job status polling and explicit failures.</p></article>
+        <article class="feature-card card col reveal"><span class="feature-number">03</span><h3>Report caching</h3><p>Reports are cached by file content for ten minutes, avoiding repeated calculations for the same CSV.</p></article>
+      </section>
+      <footer><span>COGNIFYZ INTERNSHIP</span><span>CSV processing · In-memory queue and cache</span></footer>
+    </main>
+  </body>
+</html>
